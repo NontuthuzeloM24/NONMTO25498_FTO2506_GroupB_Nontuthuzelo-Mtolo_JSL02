@@ -1,33 +1,53 @@
-const validStatuses = ["todo", "doing", "done"]; //List of allowed statuses
-const tasks = []; //Empty array to store tasks
+// Ask the user for the title and description of task 1
+const task1Title = prompt("Enter task 1 title:");
+const task1Description = prompt("Enter task 1 description:");
 
-// Function to prompt for a valid status
-function getValidStatus(taskNumber) { 
-    let status;
-    do {  
-        // Prompt the user for a valid status, convert it to lowercase
-        status = prompt(`Enter status for task ${taskNumber} (todo, doing, done):`).toLowerCase(); 
-    } while (!validStatuses.includes(status)); // Repeat until a valid status is entered
-    return status; // Return the valid status
+// Ask for the status of task 1 and convert it to lowercase
+let task1Status = prompt(
+  "Enter task 1 status (todo, doing, done):"
+).toLowerCase();
+
+// Keep asking until the user enters a valid status for task 1
+while (
+  task1Status !== "todo" &&
+  task1Status !== "doing" &&
+  task1Status !== "done"
+) {
+  alert("Invalid status. Please enter 'todo', 'doing', or 'done'.");
+  task1Status = prompt(
+    "Enter task 1 status (todo, doing, done):"
+  ).toLowerCase();
 }
 
-for (let i = 1; i <= 3; i++) { // Loop to collect details for 3 tasks
-    const title = prompt(`Enter title for task ${i}:`); // Ask for task title
-    const description = prompt(`Enter description for task ${i}:`); // Ask for task description
-    const status = getValidStatus(i);  // Get a valid status using the helper function
-    tasks.push({ title, description, status }); // Store the task details in the tasks array
+// Repeat the same steps for task 2
+const task2Title = prompt("Enter task 2 title:");
+const task2Description = prompt("Enter task 2 description:");
+let task2Status = prompt(
+  "Enter task 2 status (todo, doing, done):"
+).toLowerCase();
+
+while (
+  task2Status !== "todo" &&
+  task2Status !== "doing" &&
+  task2Status !== "done"
+) {
+  alert("Invalid status. Please enter 'todo', 'doing', or 'done'.");
+  task2Status = prompt(
+    "Enter task 2 status (todo, doing, done):"
+  ).toLowerCase();
 }
 
-const doneTasks = tasks.filter(task => task.status === "done"); // Filter tasks with status "done"
+// Check if task1 is done, and log it if so
+if (task1Status === "done") {
+  console.log("Title: " + task1Title + ", status: " + task1Status);
+}
 
-// Display the results
+// Check if task2 is done, and log it if so
+if (task2Status === "done") {
+  console.log("Title: " + task2Title + ", status: " + task2Status);
+}
 
-if (doneTasks.length > 0) { // Check if there are any completed tasks marked as "done"
-    console.log("done"); // Print "done" to indicate completed tasks
-    doneTasks.forEach(task => { // Loop through each completed task
-      console.log(`- ${task.title} [${task.status}]`) // Print the title and status of each completed task
-    });
-} else {
-    // If If no tasks are done, some words of encouragement :)
-    console.log("No tasks completed, let's get to work!") 
+// If neither task1 nor task2 is done, show a motivational message
+if (task1Status !== "done" && task2Status !== "done") {
+  console.log("No tasks completed, let's get to work!");
 }
